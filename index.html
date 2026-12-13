@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<title>Resha Tube — Video Downloader</title>
+<meta name="description" content="Resha Tube: paste a video link from any site and download it in seconds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f0b23f'/%3E%3Cpath d='M23 9c-6 0-11 4-11 10v4h4c6 0 10-5 10-11V9h-3z' fill='%230a0a0b'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#08080a; --panel:#0f0f11; --panel2:#151517; --line:#26262b;
+    --gold:#f0b23f; --gold2:#ffd27a; --text:#f4efe6; --muted:#8f887c; --err:#ff8f7a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(240,178,63,.07), transparent 60%),
+      radial-gradient(700px 400px at 95% 0%, rgba(240,178,63,.05), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    min-height:100dvh;
+  }
+  .app{display:grid;grid-template-columns:250px 1fr;min-height:100dvh}
+  .side{background:linear-gradient(180deg,#0d0d0f,#0a0a0c);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:26px}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 6px}
+  .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(160deg,#f7c45e,#d99522);display:grid;place-items:center;box-shadow:0 6px 20px rgba(240,178,63,.25);flex:0 0 auto}
+  .mark svg{width:18px;height:18px}
+  .brand b{font-size:16px;letter-spacing:-.2px}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px;border-left:2px solid transparent;transition:.15s}
+  .nav a svg{width:17px;height:17px;opacity:.9;flex:0 0 auto}
+  .nav a:hover{color:var(--text);background:#131315}
+  .nav a.on{color:var(--gold2);background:#17130c;border-left-color:var(--gold)}
+  .side .spacer{flex:1}
+  .side .note{font-size:11.5px;color:#6f695f;line-height:1.7;padding:0 8px}
+  .main{display:flex;flex-direction:column;min-width:0}
+  .top{display:flex;align-items:center;justify-content:center;gap:26px;padding:16px 22px;border-bottom:1px solid var(--line);position:relative}
+  .top .wordmark{position:absolute;left:22px;display:flex;align-items:center;gap:9px}
+  .top .wordmark div{line-height:1.1}
+  .top .wordmark b{font-size:15px;display:block}
+  .top .wordmark span{font-size:9.5px;color:#6f695f;letter-spacing:.06em;text-transform:uppercase}
+  .topnav{display:flex;gap:24px;font-size:13.5px}
+  .topnav a{color:var(--muted);text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+  .topnav a.on{color:var(--gold2);border-bottom-color:var(--gold)}
+  .burger{display:none}
+  .content{padding:26px 22px 40px;max-width:880px;width:100%;margin:0 auto}
+  .hero{margin:6px 0 18px}
+  .field{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#131315,#0f0f11);border:1px solid #2c2c31;border-radius:16px;padding:8px 8px 8px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.02)}
+  .field:focus-within{border-color:rgba(240,178,63,.55);box-shadow:0 0 0 3px rgba(240,178,63,.10), 0 18px 40px rgba(0,0,0,.45)}
+  .field .ico{width:18px;height:18px;color:#6f695f;flex:0 0 auto}
+  .field input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:15.5px;font-family:inherit;padding:10px 2px}
+  .field input::placeholder{color:#6a6459}
+  .gold{background:linear-gradient(180deg,#ffd27a,#eaa72f);color:#211703;border:0;border-radius:11px;padding:12px 24px;font-weight:800;font-size:13.5px;letter-spacing:.04em;font-family:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(240,178,63,.22);white-space:nowrap}
+  .gold:active{transform:translateY(1px)}
+  .gold[disabled]{filter:grayscale(.35) brightness(.8);cursor:default;box-shadow:none}
+  .platforms{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .plat{width:52px;height:42px;border-radius:11px;background:#121214;border:1px solid #2a2a2f;display:grid;place-items:center;cursor:pointer;color:var(--gold);font-weight:800;font-size:15px;transition:.15s;font-family:inherit}
+  .plat:hover{background:#191410;border-color:rgba(240,178,63,.45);transform:translateY(-1px)}
+  .plat svg{width:18px;height:18px}
+  .prog{margin-top:16px;display:none}
+  .prog.on{display:block}
+  .prog .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px;gap:12px}
+  .prog .row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{height:7px;background:#131315;border-radius:99px;overflow:hidden;border:1px solid #242428}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d99522,#ffd27a);border-radius:99px;transition:width .4s ease}
+  .err{margin-top:14px;background:#1c1210;border:1px solid #4a2a22;color:var(--err);border-radius:12px;padding:13px 14px;font-size:13.5px;line-height:1.7;display:none}
+  .err.on{display:block}
+  .ok{margin-top:14px;display:none;align-items:center;gap:12px;background:#141310;border:1px solid rgba(240,178,63,.35);border-radius:12px;padding:12px 14px}
+  .ok.on{display:flex}
+  .ok .meta{flex:1;min-width:0}
+  .ok .meta div:first-child{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ok .meta div:last-child{font-size:12px;color:var(--muted);margin-top:3px}
+  .ok a{color:var(--gold2);text-decoration:none;font-weight:800;font-size:13px;border:1px solid rgba(240,178,63,.5);border-radius:10px;padding:9px 14px;white-space:nowrap}
+  .panel{margin-top:22px;background:linear-gradient(180deg,#101012,#0d0d0f);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .panel h2{font-size:14px;margin:0 0 14px;color:#cfc7b8;font-weight:700;display:flex;align-items:center;gap:8px}
+  .panel h2 span{font-size:11.5px;color:#6f695f;font-weight:400}
+  .cards{display:flex;flex-direction:column;gap:10px}
+  .card{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;background:#121214;border:1px solid #232327;border-radius:13px;padding:10px 12px}
+  .thumb{width:48px;height:48px;border-radius:10px;background:#1b1710;border:1px solid #2a2a2f;overflow:hidden;display:grid;place-items:center;color:#8a7a55}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .cinfo{min-width:0}
+  .cinfo .t{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cinfo .m{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;gap:10px;align-items:center}
+  .cbar{height:5px;background:#0c0c0e;border-radius:99px;margin-top:8px;overflow:hidden;border:1px solid #232327}
+  .cbar i{display:block;height:100%;background:linear-gradient(90deg,#d99522,#ffd27a);width:0;transition:width .4s ease}
+  .again{background:transparent;border:1px solid rgba(240,178,63,.45);color:var(--gold2);border-radius:9px;padding:8px 12px;font-size:12.5px;font-family:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+  .again:hover{background:#17130c}
+  .empty{color:#6f695f;font-size:12.5px;padding:8px 2px}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20}
+  .scrim.on{display:block}
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .side{position:fixed;top:0;bottom:0;left:0;width:250px;z-index:30;transform:translateX(-100%);transition:transform .22s ease}
+    .side.open{transform:none}
+    .top{justify-content:flex-start;gap:12px}
+    .top .wordmark{position:static}
+    .topnav{display:none}
+    .burger{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#121214;border:1px solid #2a2a2f;color:var(--gold);cursor:pointer}
+    .content{padding:18px 14px 34px}
+    .field{flex-wrap:wrap;padding:10px}
+    .field input{width:100%;order:2;padding:8px 4px}
+    .field .ico{order:1}
+    .gold{order:3;width:100%;margin-top:8px}
+    .card{grid-template-columns:44px 1fr}
+    .again{grid-column:1 / -1;width:100%;margin-top:4px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4c-7 0-13 5-13 12v4h4c7 0 12-6 12-13V4h-3z" fill="#0a0a0b"/></svg></span>
+      <b>Resha Tube</b>
+    </div>
+    <nav class="nav">
+      <a class="on" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Dashboard</a>
+      <a href="#recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</a>
+      <a href="#recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5v10m0 0l-3.5-3.5M12 13.5l3.5-3.5"/><path d="M4.5 15.5v3a2 2 0 002 2h11a2 2 0 002-2v-3"/></svg>Downloads</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M20.5 12h-2M5.5 12h-2M17.8 6.2l-1.4 1.4M7.6 16.4l-1.4 1.4M17.8 17.8l-1.4-1.4M7.6 7.6L6.2 6.2"/></svg>Settings</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="note">Up to 30 minutes · up to 400 MB<br>Files are deleted from the server after 15 minutes.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="wordmark">
+        <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4c-7 0-13 5-13 12v4h4c7 0 12-6 12-13V4h-3z" fill="#0a0a0b"/></svg></span>
+        <div><b>Resha Tube</b><span>Video Downloader</span></div>
+      </div>
+      <nav class="topnav">
+        <a class="on" href="#">Home</a>
+        <a href="#recent">History</a>
+        <a href="#">Settings</a>
+        <a href="#">Pro</a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <div class="field">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste Video URL here...">
+          <button class="gold" id="go">DOWNLOAD</button>
+        </div>
+        <div class="platforms" id="plats">
+          <button class="plat" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 00-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 00-2 2A29 29 0 002 12a29 29 0 00.4 4.8 2.8 2.8 0 002 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 002-2A29 29 0 0022 12a29 29 0 00-.4-4.8zM10 15.2V8.8l5.5 3.2L10 15.2z"/></svg></button>
+          <button class="plat" title="Vimeo">v</button>
+          <button class="plat" title="Dailymotion">d</button>
+          <button class="plat" title="Twitch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16v11l-4 4h-3l-3 3H8v-3H4V3zm2 2v9h3v3l3-3h4l2-2V5H6zm5 2h2v5h-2V7zm4 0h2v5h-2V7z"/></svg></button>
+          <button class="plat" title="Facebook">f</button>
+          <button class="plat" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+        </div>
+
+        <div class="prog" id="prog">
+          <div class="row"><span id="progLabel">Preparing...</span><span id="progPct">0%</span></div>
+          <div class="bar"><i id="progBar"></i></div>
+        </div>
+        <div class="err" id="err"></div>
+        <div class="ok" id="ok">
+          <div class="meta"><div id="okName"></div><div id="okSub"></div></div>
+          <a id="okLink" href="#" download>Save file</a>
+        </div>
+      </section>
+
+      <section class="panel" id="recent">
+        <h2>Recent Downloads <span id="count"></span></h2>
+        <div class="cards" id="cards"><div class="empty">Nothing yet. Paste your first link above.</div></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $('url'), go = $('go'), prog = $('prog'), bar = $('progBar'), pct = $('progPct'),
+      label = $('progLabel'), errBox = $('err'), okBox = $('ok'), cards = $('cards'), count = $('count');
+  var pollTimer = null;
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function size(b){ if(!b) return ''; var u=['B','KB','MB','GB'],i=0; while(b>=1024&&i<3){b/=1024;i++;} return (Math.round(b*10)/10)+' '+u[i]; }
+  function dur(s){ if(!s) return ''; var m=Math.floor(s/60), ss=String(Math.round(s%60)).padStart(2,'0'); return String(m).padStart(2,'0')+':'+ss; }
+  function hideErr(){ errBox.className='err'; errBox.textContent=''; }
+  function showErr(msg){ okBox.className='ok'; errBox.className='err on'; errBox.textContent=msg; }
+  function setBusy(on){ go.disabled = on; go.textContent = on ? 'WORKING...' : 'DOWNLOAD'; }
+
+  function render(items){
+    count.textContent = items && items.length ? '('+items.length+')' : '';
+    if(!items || !items.length){ cards.innerHTML = '<div class="empty">Nothing yet. Paste your first link above.</div>'; return; }
+    cards.innerHTML = items.map(function(it){
+      var p = it.status === 'done' ? 100 : (it.progress || 0);
+      var thumb = it.thumb ? '<img src="/api/thumb/'+it.id+'" alt="" loading="lazy">' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      var meta = [];
+      if(it.duration) meta.push(dur(it.duration));
+      if(it.size) meta.push(size(it.size));
+      if(it.status === 'error') meta.push('failed');
+      return '<div class="card" data-id="'+it.id+'">'+
+        '<div class="thumb">'+thumb+'</div>'+
+        '<div class="cinfo"><div class="t">'+esc(it.title || it.url)+'</div>'+
+        '<div class="m">'+esc(meta.join('  ·  '))+'</div>'+
+        '<div class="cbar"><i style="width:'+p+'%"></i></div></div>'+
+        '<button class="again" data-url="'+esc(it.url)+'">Download Again</button></div>';
+    }).join('');
+  }
+
+  function loadHistory(){
+    return fetch('/api/history',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){ render(j.items); return j.items; }).catch(function(){});
+  }
+
+  function poll(id){
+    clearTimeout(pollTimer);
+    fetch('/api/job/'+id,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j.status === 'done'){
+        setBusy(false);
+        prog.className = 'prog on';
+        bar.style.width = '100%'; pct.textContent = '100%'; label.textContent = 'Download ready';
+        $('okName').textContent = j.filename; $('okSub').textContent = 'mp4 · ' + size(j.size) + (j.duration ? ' · ' + dur(j.duration) : '');
+        $('okLink').href = '/api/file/'+id; okBox.className = 'ok on';
+        loadHistory();
+        return;
+      }
+      if(j.status === 'error'){
+        setBusy(false); prog.className='prog'; showErr(j.error || 'Something went wrong. Try again.'); loadHistory(); return;
+      }
+      var p = Math.max(4, Math.min(99, j.progress||0));
+      prog.className = 'prog on'; bar.style.width = p+'%'; pct.textContent = p+'%';
+      label.textContent = j.title ? ('Downloading: ' + j.title) : 'Downloading...';
+      var card = document.querySelector('.card[data-id="'+id+'"] .cbar i');
+      if(card) card.style.width = p+'%';
+      pollTimer = setTimeout(function(){ poll(id); }, 900);
+    }).catch(function(){ setBusy(false); showErr('Lost connection to the server. Try again.'); });
+  }
+
+  function start(url){
+    hideErr(); okBox.className='ok';
+    if(!/^https?:\/\/\S+\.\S+/.test(url)){ showErr('Enter a valid video link starting with http or https.'); input.focus(); return; }
+    setBusy(true);
+    prog.className='prog on'; bar.style.width='4%'; pct.textContent='0%'; label.textContent='Fetching video info...';
+    fetch('/api/download',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:url})})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(res){
+        if(!res.ok){ setBusy(false); prog.className='prog'; showErr(res.j.error || 'Something went wrong. Try again.'); return; }
+        loadHistory(); poll(res.j.id);
+      })
+      .catch(function(){ setBusy(false); showErr('Could not reach the server. Try again.'); });
+  }
+
+  go.addEventListener('click', function(){ start((input.value||'').trim()); });
+  input.addEventListener('keydown', function(e){ if(e.key === 'Enter') start((input.value||'').trim()); });
+  cards.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.again') : null;
+    if(b){ input.value = b.getAttribute('data-url'); start(b.getAttribute('data-url')); }
+  });
+  $('plats').addEventListener('click', function(e){
+    var p = e.target.closest ? e.target.closest('.plat') : null;
+    if(p){ input.focus(); }
+  });
+  $('burger').addEventListener('click', function(){ $('side').classList.add('open'); $('scrim').classList.add('on'); });
+  $('scrim').addEventListener('click', function(){ $('side').classList.remove('open'); $('scrim').classList.remove('on'); });
+
+  loadHistory();
+})();
+</script>
+</body>
+</html>
