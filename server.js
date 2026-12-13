@@ -189,6 +189,10 @@ const server = http.createServer((req, res) => {
     '/video-formats-mp4-webm-mkv': 'video-formats-mp4-webm-mkv.html',
     '/resolution-bitrate-file-size': 'resolution-bitrate-file-size.html',
     '/what-happens-when-you-paste-a-link': 'what-happens-when-you-paste-a-link.html',
+    '/drm-and-why-some-videos-cannot-be-saved': 'drm-and-why-some-videos-cannot-be-saved.html',
+    '/copyright-and-personal-copies': 'copyright-and-personal-copies.html',
+    '/downloading-safely': 'downloading-safely.html',
+    '/offline-library-that-lasts': 'offline-library-that-lasts.html',
   };
   if (req.method === 'GET' && pageFiles[u.pathname]) {
     fs.readFile(path.join(__dirname, pageFiles[u.pathname]), (e, buf) => {
