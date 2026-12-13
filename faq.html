@@ -5,18 +5,18 @@
 <meta name="google-site-verification" content="pag1whwBTf6uGlVuCaLwXGObcuNj79hc3s7lrdpDuNs">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08080a">
-<title>Resha Tube FAQ — Limits, Failures and Privacy</title>
-<meta name="description" content="Answers to the usual questions about Resha Tube: why YouTube fails, the size and length limits, where files go, and what the site keeps.">
+<title>Resha Tube FAQ — Limits, Failures, Privacy and Legality</title>
+<meta name="description" content="Answers to the usual questions about Resha Tube: why YouTube fails, the size and length limits, where files go, what the site keeps and what you may download.">
 <link rel="canonical" href="https://resha-tube.onrender.com/faq">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resha Tube">
-<meta property="og:title" content="Resha Tube FAQ — Limits, Failures and Privacy">
-<meta property="og:description" content="Answers to the usual questions about Resha Tube: why YouTube fails, the size and length limits, where files go, and what the site keeps.">
+<meta property="og:title" content="Resha Tube FAQ — Limits, Failures, Privacy and Legality">
+<meta property="og:description" content="Answers to the usual questions about Resha Tube: why YouTube fails, the size and length limits, where files go, what the site keeps and what you may download.">
 <meta property="og:url" content="https://resha-tube.onrender.com/faq">
 <meta property="og:image" content="https://resha-tube.onrender.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Resha Tube FAQ — Limits, Failures and Privacy">
-<meta name="twitter:description" content="Answers to the usual questions about Resha Tube: why YouTube fails, the size and length limits, where files go, and what the site keeps.">
+<meta name="twitter:title" content="Resha Tube FAQ — Limits, Failures, Privacy and Legality">
+<meta name="twitter:description" content="Answers to the usual questions about Resha Tube: why YouTube fails, the size and length limits, where files go, what the site keeps and what you may download.">
 <meta name="twitter:image" content="https://resha-tube.onrender.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f0b23f'/%3E%3Cpath d='M23 9c-6 0-11 4-11 10v4h4c6 0 10-5 10-11V9h-3z' fill='%230a0a0b'/%3E%3C/svg%3E">
 <style>
@@ -93,6 +93,7 @@
       <div class="grp">Site</div>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+      <a href="/dmca">Report a video</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
     </nav>
@@ -105,31 +106,77 @@
     </header>
     <main>
       <h1 class="page">Frequently asked questions</h1>
-      <p class="sub">Short answers to the questions people actually ask.</p>
+      <p class="sub">The questions people actually ask, grouped so you can find yours.</p>
+
+<h2>Basics</h2>
 
 <h3>Is Resha Tube free?</h3>
-<p>Yes. There is no account, no payment and no software to install. Ad space is reserved on the page and may carry ads later.</p>
+<p>Yes, and there is no paid tier to upgrade to. No account, no payment, no software to install: the whole tool is one web page. The server costs money to run, and the plan is to cover it with ordinary display advertising. The spaces marked "Ad space" are empty until that happens, and no ad script runs there today.</p>
+
+<h3>Do I need an account or an app?</h3>
+<p>No. There is nothing to sign up for and nothing to install on your phone or computer. That is deliberate: the most common way people get malware from a downloader is the desktop program it asks them to install. Here there is no program, so there is nothing to install and nothing to uninstall afterwards.</p>
+
+<h3>Which sites work?</h3>
+<p>The <a href="/supported-sites">supported sites page</a> lists exactly what has been tested from this server, with the date of the last test. In short: TikTok, Instagram, Facebook, Kick, Twitch clips, VK, Pinterest, Imgur, Streamable, archive.org and direct video files work. YouTube, Vimeo, Rumble, Bluesky and Reddit refuse. That page is updated when a test result changes, and a site is only listed as working after a real file arrives.</p>
+
 <h3>Why does YouTube not work?</h3>
-<p>YouTube blocks download requests that come from data centres, and this site runs on one. You get a clear "bot protection" message instead of a broken download. We do not use anyone's account cookies to get around it.</p>
+<p>YouTube blocks download requests that come from data centres, and this site runs on one. You get a clear "bot protection" message instead of a broken download. There is no fix on this side that does not involve pretending to be somebody's signed-in browser, and that is not something this site does with anyone's account. Vimeo behaves the same way for a different reason: it wants a sign-in before it serves a file.</p>
+
+<h3>Why is the first visit slow?</h3>
+<p>The site runs on a free server that sleeps after about fifteen minutes without visitors. The first visit after a quiet spell takes around a minute to wake it up, and you may see a loading page first. After that it answers immediately. This is the trade for running at no cost, and it is the reason there is no bill to pass on.</p>
+
+<h3>Does it work on my phone?</h3>
+<p>Yes. The page is built for a phone first: the field, the button and the shortcut icons all fit a narrow screen, and the saved file goes to your normal downloads or Files app. Nothing about the download happens on your device, so a slow phone does not slow the job down.</p>
+
+<h2>Limits and failures</h2>
+
 <h3>What are the limits?</h3>
-<p>30 minutes, 400 MB, 1080p maximum, 8 downloads per hour per visitor, 2 downloads at a time across the site.</p>
-<h3>Where does my file go?</h3>
-<p>Into your device's normal downloads folder, through the Save file button. Nothing is stored on your device by us.</p>
-<h3>How long do you keep the file?</h3>
-<p>Fifteen minutes after the job finishes, then it is deleted from the server.</p>
-<h3>Do you keep the links I paste?</h3>
-<p>Only in your own Recent Downloads list, which lives in the server's memory and is tied to a random cookie in your browser. It disappears when the server restarts or after 15 minutes of inactivity.</p>
-<h3>The first visit is slow. Why?</h3>
-<p>The site runs on a free server that sleeps after 15 minutes without visitors. The first visit after a quiet spell takes about a minute to wake up.</p>
-<h3>Can I download a private or paid video?</h3>
-<p>No. Private, members-only and age-restricted videos are refused, and using this site to copy content you do not have the rights to is against the <a href="/terms">terms</a>.</p>
+<p>Thirty minutes of video, 400 MB, and 1080p maximum. Eight downloads per hour per visitor, and two downloads running at once across the whole site. Files are deleted from the server fifteen minutes after the job finishes. The 1080p cap keeps the server within its memory, and the length and size caps keep one big request from blocking everyone else.</p>
+
+<h3>What does each error message mean?</h3>
+<p>Each message names the actual cause: private or sign-in-only, age-restricted, blocked by the site's bot protection, live stream, too long, too large, link not a video, or link dead. The <a href="/why-downloads-fail">failure guide</a> takes them one at a time and says whether retrying can help. In most cases it cannot, because the refusal comes from the site, not from the tool.</p>
+
 <h3>Can I download more than one at once?</h3>
-<p>Yes, two at a time site-wide. A third request waits for a free slot.</p>
+<p>Two at a time, site-wide. A third request waits for a free slot rather than failing. If you are downloading several videos, start the two longest first: the rest queue behind them in the order they arrive.</p>
+
+<h3>The download stopped partway. Why?</h3>
+<p>Usually one of three things: the connection to the source site dropped, the job hit the time limit, or the file crossed the size cap mid-transfer. Try the same link once more, since a dropped connection often succeeds on a second attempt. If it fails at the same point every time, the video is probably larger than the limit and a shorter one is the answer.</p>
+
+<h3>Why does a link work for someone else but not for me?</h3>
+<p>Every request here comes from one server in one country, so a video licensed only for another region will fail even though it plays fine in your browser. Age checks and login walls work the same way: they are answered per session, and this server has no session. If it plays for you but fails here, saving it from your own device is the route that works.</p>
+
+<h3>Can I download a live stream?</h3>
+<p>No. A live stream has no end and no fixed file, so there is nothing to save. The job refuses it with a plain message. Once the stream is saved by the platform as a normal video, the link to that recording works like any other.</p>
+
+<h2>Privacy</h2>
+
+<h3>Do you keep the links I paste?</h3>
+<p>Only in your own Recent Downloads list, which lives in the server's memory and is tied to a random cookie in your browser. It disappears when the server restarts, which happens after every deploy and after fifteen minutes of quiet. There is no shared list, no public index and no record of who downloaded what. Nobody can look at this site and see what you saved.</p>
+
+<h3>How long do you keep the file?</h3>
+<p>Fifteen minutes after the job finishes, then it is deleted from the server. That window exists so a slow connection can still finish the save. After it passes, the file is gone and the download button returns an error rather than a file.</p>
+
+<h3>Where does my file go?</h3>
+<p>Into your device's normal downloads folder, through the Save file button. On a phone that is usually the Files or Downloads app. Nothing is stored on your device by this site beyond the page itself, and the site sets only one cookie, the random visitor id.</p>
+
+<h3>Do you use cookies or track me?</h3>
+<p>One cookie, called <code>rid</code>, holding a random value so your own recent list stays yours. It is not linked to a name, an email or an account, and there is no analytics and no tracking pixel. Advertising cookies are described in the <a href="/privacy">privacy policy</a>; none are set today because no ad code runs yet.</p>
+
+<h2>Legality</h2>
+
+<h3>Can I download a private or paid video?</h3>
+<p>No. Private, members-only and age-restricted videos are refused, and paid video is encrypted so there is nothing usable to fetch. Using this site to copy content you do not have the rights to is against the <a href="/terms">terms</a> and may break the law where you live.</p>
+
+<h3>Is it legal to download a video?</h3>
+<p>It depends on the video, not the tool. Your own video, public domain material, and anything under a Creative Commons licence that you follow are fine. Most of what people want to save is fully copyrighted, and a personal copy does not become legal just because it is private. The <a href="/copyright-and-personal-copies">copyright guide</a> explains the categories in plain language. It is general information, not legal advice.</p>
+
+<h3>What if I hold the rights to a video?</h3>
+<p>This site hosts nothing and indexes nothing, so there is no library to remove. What can be blocked is a specific address: the <a href="/dmca">report a video</a> page explains how to ask, what happens next, and how quickly. A clear email is enough, and no legal form is needed.</p>
 <div class="ad-slot leader">Ad space</div>
 
     </main>
     <footer>
-      <a href="/">Resha Tube</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      <a href="/">Resha Tube</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dmca">Report a video</a>
       <div style="margin-top:9px">Guides: <a href="/what-happens-when-you-paste-a-link">Pasting a link</a><a href="/video-formats-mp4-webm-mkv">Formats</a><a href="/resolution-bitrate-file-size">Quality</a><a href="/why-downloads-fail">Why downloads fail</a><a href="/drm-and-why-some-videos-cannot-be-saved">DRM</a><a href="/copyright-and-personal-copies">Copyright</a><a href="/downloading-safely">Safety</a><a href="/offline-library-that-lasts">Library</a></div>
       <div style="margin-top:10px">Resha Tube saves videos you have the right to download. Files are deleted from the server 15 minutes after the job.</div>
     </footer>
