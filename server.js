@@ -202,7 +202,15 @@ const server = http.createServer((req, res) => {
     let [name, type] = staticFiles[u.pathname];
     if (!name) {
       const hit = fs.readdirSync(__dirname).filter((f) => /og\.png$/i.test(f)).sort()[0];
-      name = hit || 'og.png';
+      if (!hit) {
+        try {
+          const b64 = fs.readFileSync(path.join(__dirname, 'og.b64'), 'utf8').replace(/\s+/g, '');
+          const buf = Buffer.from(b64, 'base64');
+          res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' });
+          return res.end(buf);
+        } catch (e) { res.writeHead(404); return res.end('not found'); }
+      }
+      name = hit;
     }
     fs.readFile(path.join(__dirname, name), (e, buf) => {
       if (e) { res.writeHead(404); res.end('not found'); return; }
