@@ -4,7 +4,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 RUN pip3 install --no-cache-dir --break-system-packages -U "yt-dlp[default]"
 WORKDIR /app
-COPY package.json server.js index.html sitemap.xml robots.txt *og.png ./*.html ./
+COPY package.json server.js index.html sitemap.xml robots.txt *.html ./
 ENV PORT=8080
 ENV MAX_DURATION_SEC=1800
 ENV MAX_FILESIZE_MB=400
