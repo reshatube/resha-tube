@@ -183,6 +183,7 @@ const server = http.createServer((req, res) => {
     '/faq': 'faq.html',
     '/about': 'about.html',
     '/contact': 'contact.html',
+    '/dmca': 'dmca.html',
     '/privacy': 'privacy.html',
     '/terms': 'terms.html',
     '/why-downloads-fail': 'why-downloads-fail.html',
