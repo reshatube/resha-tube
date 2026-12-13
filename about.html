@@ -36,7 +36,7 @@
   .main{min-width:0;display:flex;flex-direction:column}
   .top{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 22px;border-bottom:1px solid var(--line);position:relative}
   .top .wm{position:absolute;left:22px;display:flex;align-items:center;gap:9px}
-  .top .wm h1{font-size:15px;margin:0;font-weight:700}
+  .top .wm .brand{display:block;font-size:15px;margin:0;font-weight:700}
   .top .wm span{display:block;font-size:9.5px;color:#6f695f;letter-spacing:.06em;text-transform:uppercase}
   .topnav{display:flex;gap:24px;font-size:13.5px}
   .topnav a{color:var(--muted);text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
@@ -75,22 +75,29 @@
   <aside class="side">
     <a class="brand" href="/"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-13 12v4h4c7 0 12-6 12-13V4h-3z" fill="#0a0a0b"/></svg></span><b>RT</b></a>
     <nav class="nav">
-      <a href="/">Dashboard</a>
+      <a href="/">Home</a>
       <a href="/#recent">History</a>
-      <a href="/supported-sites">Downloads</a>
-      <a href="/faq">Settings</a>
       <div class="grp">Pages</div>
       <a href="/how-it-works">How it works</a>
       <a href="/supported-sites">Supported sites</a>
       <a href="/faq">FAQ</a>
+      <div class="grp">Guides</div>
+      <a href="/what-happens-when-you-paste-a-link">Pasting a link</a>
+      <a href="/video-formats-mp4-webm-mkv">Formats</a>
+      <a href="/resolution-bitrate-file-size">Quality</a>
+      <a href="/why-downloads-fail">Why downloads fail</a>
+      <div class="grp">Site</div>
       <a href="/about" class="on">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
     </nav>
     <div class="ad-slot box">Ad space</div>
   </aside>
   <div class="main">
     <header class="top">
-      <div class="wm"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-13 12v4h4c7 0 12-6 12-13V4h-3z" fill="#0a0a0b"/></svg></span><div><h1>Resha Tube</h1><span>Video Downloader</span></div></div>
-      <nav class="topnav"><a href="/">Home</a><a href="/#recent">History</a><a href="/faq">Settings</a><a href="/about">Pro</a></nav>
+      <div class="wm"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-13 12v4h4c7 0 12-6 12-13V4h-3z" fill="#0a0a0b"/></svg></span><div><span class="brand">Resha Tube</span><span>Video Downloader</span></div></div>
+      <nav class="topnav"><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a></nav>
     </header>
     <main>
       <h1 class="page">About Resha Tube</h1>
@@ -104,14 +111,17 @@
   <li>It will not get around YouTube's block on server requests.</li>
   <li>It will not keep your files: 15 minutes after the job, they are gone.</li>
 </ul>
+<h2>How it is paid for</h2>
+<p>Resha Tube is free and has no paid tier. Server time is cheap, but it is not free, and the plan is to cover it with ordinary display advertising once the site has settled. No ad network has access to the videos you download, and none of them see the links you paste. Until ads are live, the spaces marked "Ad space" stay empty.</p>
 <h2>Who runs it</h2>
-<p>Resha Tube is run by Hussein Sayed. It is a personal project, offered as-is and free of charge, with the limits listed on the <a href="/how-it-works">how it works</a> page.</p>
-<p>Questions, a site that should work, or a bug: the <a href="/faq">FAQ</a> answers most of them first.</p>
+<p>Resha Tube is run by Hussein Sayed, an independent personal project, offered as-is and free of charge, with the limits listed on the <a href="/how-it-works">how it works</a> page. There is no company behind it and no team to escalate to: questions go to one person.</p>
+<p>The <a href="/faq">FAQ</a> answers most questions first. If it does not, the <a href="/how-it-works">how it works</a> page explains the pipeline and the limits in more detail.</p>
 <div class="ad-slot leader">Ad space</div>
 
     </main>
     <footer>
-      <a href="/">Resha Tube</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      <a href="/">Resha Tube</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      <div style="margin-top:9px">Guides: <a href="/what-happens-when-you-paste-a-link">Pasting a link</a><a href="/video-formats-mp4-webm-mkv">Formats</a><a href="/resolution-bitrate-file-size">Quality</a><a href="/why-downloads-fail">Why downloads fail</a></div>
       <div style="margin-top:10px">Resha Tube saves videos you have the right to download. Files are deleted from the server 15 minutes after the job.</div>
     </footer>
   </div>
