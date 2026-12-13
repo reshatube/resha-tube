@@ -78,9 +78,9 @@
   .gold{background:linear-gradient(180deg,#ffd27a,#eaa72f);color:#211703;border:0;border-radius:11px;padding:12px 24px;font-weight:800;font-size:13.5px;letter-spacing:.04em;font-family:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(240,178,63,.22);white-space:nowrap}
   .gold:active{transform:translateY(1px)}
   .gold[disabled]{filter:grayscale(.35) brightness(.8);cursor:default;box-shadow:none}
-  .platforms{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .platforms{display:grid;grid-template-columns:repeat(5,52px);justify-content:center;gap:10px;margin-top:14px;justify-items:center}
   .tiles-note{color:#6f695f;font-size:11.5px;line-height:1.6;margin:10px 2px 0}
-  .plat{width:52px;height:42px;border-radius:11px;background:#121214;border:1px solid #2a2a2f;display:grid;place-items:center;cursor:pointer;color:var(--gold);font-weight:800;font-size:15px;transition:.15s;font-family:inherit}
+  .plat{width:52px;height:42px;max-width:100%;border-radius:11px;background:#121214;border:1px solid #2a2a2f;display:grid;place-items:center;cursor:pointer;color:var(--gold);font-weight:800;font-size:15px;transition:.15s;font-family:inherit}
   .plat:hover{background:#191410;border-color:rgba(240,178,63,.45);transform:translateY(-1px)}
   .plat svg{width:18px;height:18px}
   .prog{margin-top:16px;display:none}
@@ -127,8 +127,15 @@
     .field input{width:100%;order:2;padding:8px 4px}
     .field .ico{order:1}
     .gold{order:3;width:100%;margin-top:8px}
+    .platforms{grid-template-columns:repeat(5,44px);gap:8px;margin-top:12px}
+    .plat{width:44px;height:38px;border-radius:10px}
+    .plat svg{width:16px;height:16px}
     .card{grid-template-columns:44px 1fr}
     .again{grid-column:1 / -1;width:100%;margin-top:4px}
+  }
+  @media (max-width:380px){
+    .platforms{grid-template-columns:repeat(5,40px);gap:6px}
+    .plat{width:40px;height:36px}
   }
 </style>
 </head>
@@ -151,6 +158,10 @@
       <a href="/video-formats-mp4-webm-mkv">Formats</a>
       <a href="/resolution-bitrate-file-size">Quality</a>
       <a href="/why-downloads-fail">Why downloads fail</a>
+      <a href="/drm-and-why-some-videos-cannot-be-saved">DRM and locked videos</a>
+      <a href="/copyright-and-personal-copies">Copyright and personal copies</a>
+      <a href="/downloading-safely">Downloading safely</a>
+      <a href="/offline-library-that-lasts">An offline library that lasts</a>
       <div class="grp">Site</div>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
