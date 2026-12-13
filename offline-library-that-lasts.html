@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="pag1whwBTf6uGlVuCaLwXGObcuNj79hc3s7lrdpDuNs">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<title>Building an Offline Video Library That Lasts — Resha Tube</title>
+<meta name="description" content="Naming files, folder structure, a backup rule that survives a dead drive, and a note of where each video came from and what licence it carries.">
+<link rel="canonical" href="https://resha-tube.onrender.com/offline-library-that-lasts">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Resha Tube">
+<meta property="og:title" content="Building an Offline Video Library That Lasts — Resha Tube">
+<meta property="og:description" content="Naming files, folder structure, a backup rule that survives a dead drive, and a note of where each video came from and what licence it carries.">
+<meta property="og:url" content="https://resha-tube.onrender.com/offline-library-that-lasts">
+<meta property="og:image" content="https://resha-tube.onrender.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Building an Offline Video Library That Lasts — Resha Tube">
+<meta name="twitter:description" content="Naming files, folder structure, a backup rule that survives a dead drive, and a note of where each video came from and what licence it carries.">
+<meta name="twitter:image" content="https://resha-tube.onrender.com/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f0b23f'/%3E%3Cpath d='M23 9c-6 0-11 4-11 10v4h4c6 0 10-5 10-11V9h-3z' fill='%230a0a0b'/%3E%3C/svg%3E">
+<style>
+  :root{--bg:#08080a;--panel:#0f0f11;--line:#26262b;--gold:#f0b23f;--gold2:#ffd27a;--text:#f4efe6;--muted:#8f887c}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 500px at 15% -10%,rgba(240,178,63,.07),transparent 60%),var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.75}
+  .app{display:grid;grid-template-columns:250px 1fr;min-height:100dvh}
+  .side{background:linear-gradient(180deg,#0d0d0f,#0a0a0c);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 6px;text-decoration:none;color:var(--text)}
+  .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(160deg,#f7c45e,#d99522);display:grid;place-items:center;flex:0 0 auto}
+  .brand b{font-size:19px;letter-spacing:.04em}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav a{padding:8px 12px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:13.5px;border-left:2px solid transparent}
+  .nav a:hover{color:var(--text);background:#131315}
+  .nav a.on{color:var(--gold2);background:#17130c;border-left-color:var(--gold)}
+  .nav .grp{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:#5f5a52;padding:12px 12px 4px}
+  .main{min-width:0;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 22px;border-bottom:1px solid var(--line);position:relative}
+  .top .wm{position:absolute;left:22px;display:flex;align-items:center;gap:9px}
+  .top .wm .brand{display:block;font-size:15px;margin:0;font-weight:700}
+  .top .wm span{display:block;font-size:9.5px;color:#6f695f;letter-spacing:.06em;text-transform:uppercase}
+  .topnav{display:flex;gap:24px;font-size:13.5px}
+  .topnav a{color:var(--muted);text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+  .topnav a:hover,.topnav a.on{color:var(--gold2);border-bottom-color:var(--gold)}
+  main{padding:30px 22px 50px;max-width:760px;margin:0 auto;width:100%}
+  h1.page{font-size:31px;line-height:1.22;margin:0 0 10px;letter-spacing:-.4px}
+  .sub{color:var(--muted);font-size:15.5px;margin:0 0 26px}
+  h2{font-size:20px;margin:32px 0 10px;letter-spacing:-.2px}
+  h3{font-size:15.5px;margin:22px 0 6px;color:var(--gold2)}
+  p,li{font-size:15px;color:#d3cbbc}
+  p{margin:0 0 14px}
+  ul,ol{padding-left:22px;margin:0 0 16px}
+  li{margin-bottom:8px}
+  a{color:var(--gold2)}
+  .note{border-left:2px solid var(--gold);background:#12100b;border-radius:0 10px 10px 0;padding:14px 16px;margin:24px 0;font-size:14px;color:#cfc7b8}
+  .ad-slot{border:1px dashed #33322e;border-radius:12px;background:#0c0c0e;color:#5f5a52;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:grid;place-items:center;min-height:96px;margin:30px 0}
+  .more{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+  .more h2{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#9a9488;margin:0 0 12px}
+  .more a{display:block;text-decoration:none;color:var(--text);background:#101012;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+  .more a:hover{border-color:rgba(240,178,63,.45);color:var(--gold2)}
+  .cta{display:inline-block;margin-top:8px;background:linear-gradient(180deg,#ffd27a,#eaa72f);color:#211703;font-weight:800;text-decoration:none;border-radius:11px;padding:12px 20px;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:22px;color:#6f695f;font-size:12.5px;text-align:center}
+  footer a{color:#9a9488;text-decoration:none;margin:0 7px}
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    .side{border-right:0;border-bottom:1px solid var(--line)}
+    .top{justify-content:flex-start}
+    .top .wm{position:static}
+    .topnav{display:none}
+    main{padding:22px 16px 40px}
+    h1.page{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="/"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-13 12v4h4c7 0 12-6 12-13V4h-3z" fill="#0a0a0b"/></svg></span><b>RT</b></a>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/#recent">History</a>
+      <div class="grp">Pages</div>
+      <a href="/how-it-works">How it works</a>
+      <a href="/supported-sites">Supported sites</a>
+      <a href="/faq">FAQ</a>
+      <div class="grp">Guides</div>
+      <a href="/what-happens-when-you-paste-a-link">What happens when you paste a link</a>
+      <a href="/video-formats-mp4-webm-mkv">MP4, WebM and MKV</a>
+      <a href="/resolution-bitrate-file-size">Resolution, bitrate and file size</a>
+      <a href="/why-downloads-fail">Why downloads fail</a>
+      <a href="/drm-and-why-some-videos-cannot-be-saved">DRM and locked videos</a>
+      <a href="/copyright-and-personal-copies">Copyright and personal copies</a>
+      <a href="/downloading-safely">Downloading safely</a>
+      <a href="/offline-library-that-lasts" class="on">An offline library that lasts</a>
+      <div class="grp">Site</div>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="wm"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-13 12v4h4c7 0 12-6 12-13V4h-3z" fill="#0a0a0b"/></svg></span><div><span class="brand">Resha Tube</span><span>Video Downloader</span></div></div>
+      <nav class="topnav"><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a></nav>
+    </header>
+    <main>
+      <h1 class="page">Building an offline library that lasts</h1>
+      <p class="sub">Saving files is easy. Finding them again in two years is the part worth planning.</p>
+
+<p>A folder of files called video, video (1) and video (2) is not a library, it is a pile. The difference costs about ten minutes of setup and saves hours later, usually at the worst possible moment, like the night before a trip when you want the films you saved for the flight.</p>
+
+<h2>Name the file for the day you look for it</h2>
+<p>You will not search by the file name the site gave you. You will search by what the video is about, who made it, or when you saved it. A workable pattern:</p>
+<p><code>2026-12-14 - creator - short title - 1080p.mp4</code></p>
+<p>The date first sorts the folder chronologically by itself, which is how you will browse it. The creator and title are what you will actually remember. The resolution matters when you keep two copies of the same thing, and it stops you wondering later why one looks soft.</p>
+<p>Avoid characters that cause trouble across systems: slashes, colons and question marks. Stick to letters, numbers, spaces and single dashes and the file will move between a phone, a laptop and a USB drive without complaint.</p>
+
+<h2>One folder per subject, not per source</h2>
+<p>Grouping by the site you downloaded from feels natural and ages badly: sites disappear, and you do not think of a video by which platform hosted it. Group by what it is: a series, a course, a sport, family video, work. Inside each, keep the files flat. Deep nesting is where things get lost, because nobody opens six levels to check.</p>
+
+<h2>A backup rule you will actually follow</h2>
+<p>The rule that works is the simplest one: two copies, on two different devices, in two different places. A laptop and an external drive in the same bag is one copy with extra steps, because the bag is what gets lost.</p>
+<ul>
+  <li>Keep the library in one folder, so it can be copied in one action.</li>
+  <li>Copy it to the second place on a schedule you can keep: monthly is realistic, weekly is better if you add files often.</li>
+  <li>Check a few files from the backup, not just that the folder exists. A drive that mounts but has unreadable sectors looks fine until it does not.</li>
+</ul>
+
+<h2>Check the file before you delete the source</h2>
+<p>Open the new file, jump to the middle, confirm the audio works. Only then delete the original, if you were cleaning up. A truncated download is indistinguishable from a good one until it stops playing, and by then the source may be gone.</p>
+
+<h2>Keep a note of where each file came from</h2>
+<p>One text file in the library root is enough: the file name, the link, the date, and what you know about the rights. For a public domain film, say so. For a Creative Commons clip, note the licence and the creator's name, because attribution is a condition of using it, and you will not remember the licence two years from now.</p>
+<p>This note also answers the question that comes up eventually: can I use this in something? If the answer was recorded when the file was saved, it takes a second. If it was not, you are searching for a video you can no longer find.</p>
+
+<h2>What to do when a file will not play</h2>
+<p>Most failures are a container or codec the player does not understand, not a corrupt file. VLC plays almost anything and costs nothing, so it is worth having as the second opinion before you decide a file is broken. The <a href="/video-formats-mp4-webm-mkv">formats guide</a> explains which file types cause this and how to avoid it.</p>
+
+<div class="note">Resha Tube deletes its copy 15 minutes after the job, so the file on your device is the only one. Save it where your backup rule expects it, not in the downloads folder where it will be tidied away. See the <a href="/downloading-safely">safety guide</a> for what to check before you rely on a file.</div>
+
+      <div class="more"><h2>Keep reading</h2>
+      <a href="/downloading-safely">Downloading safely</a>
+      <a href="/video-formats-mp4-webm-mkv">MP4, WebM and MKV</a>
+      <a href="/copyright-and-personal-copies">Copyright and personal copies</a>
+      </div>
+      <p style="margin-top:26px"><a class="cta" href="/">Download a video now</a></p>
+    </main>
+    <footer>
+      <a href="/">Resha Tube</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      <div style="margin-top:9px">Guides: <a href="/what-happens-when-you-paste-a-link">Pasting a link</a><a href="/video-formats-mp4-webm-mkv">Formats</a><a href="/resolution-bitrate-file-size">Quality</a><a href="/why-downloads-fail">Why downloads fail</a></div>
+      <div style="margin-top:10px">Save only what you have the right to keep. Files are deleted from the server 15 minutes after the job.</div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
