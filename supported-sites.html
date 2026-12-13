@@ -108,6 +108,8 @@
   <thead><tr><th>Site</th><th>Status</th><th>What the test showed</th></tr></thead>
   <tbody>
     <tr><td>TikTok</td><td class="ok">Works</td><td>Public video post, 10 second clip, MP4 arrived.</td></tr>
+    <tr><td>Instagram</td><td class="ok">Works</td><td>Public reel, MP4 arrived (1.6 MB).</td></tr>
+    <tr><td>Facebook</td><td class="ok">Works</td><td>Public page video, 44 seconds, 7.7 MB.</td></tr>
     <tr><td>Kick</td><td class="ok">Works</td><td>Clip link, 35 seconds, 36 MB.</td></tr>
     <tr><td>Twitch</td><td class="ok">Works</td><td>Clip link, 60 seconds, 57 MB. Full past broadcasts are usually too long for the limit.</td></tr>
     <tr><td>VK</td><td class="ok">Works</td><td>Public video page, 9 seconds, 2.5 MB.</td></tr>
@@ -120,10 +122,11 @@
     <tr><td>Vimeo</td><td class="no">Refuses</td><td>Asks for a sign-in before it serves a file.</td></tr>
     <tr><td>Rumble</td><td class="no">Refuses</td><td>Bot protection, same wall as YouTube.</td></tr>
     <tr><td>Bluesky</td><td class="no">Refuses</td><td>Bot protection on the video host.</td></tr>
+    <tr><td>Dailymotion</td><td class="no">Fails</td><td>Tested on 14 December: the job errored with no usable stream.</td></tr>
     <tr><td>Reddit</td><td class="no">Refuses</td><td>v.redd.it links fail outright, and public post links are refused by Reddit's own API.</td></tr>
   </tbody>
 </table>
-<p>Five more sites are neither claimed nor listed as refused, because the tests did not settle them: X (Twitter), Dailymotion, Odysee, Instagram and Facebook. If one of them starts working in a test, it moves up into the working rows.</p>
+<p>Two sites are neither claimed nor refused, because the test did not settle them: X (Twitter) and Odysee. X fails without a clear reason and Odysee rejected the link used, so neither is promised here. If one starts working in a test, it moves up into the working rows.</p>
 <h2>How the test works</h2>
 <ol>
   <li>One real public video URL per site, from the live deployed server, not from a developer machine.</li>
