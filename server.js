@@ -177,6 +177,22 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  const pageFiles = {
+    '/how-it-works': 'how-it-works.html',
+    '/supported-sites': 'supported-sites.html',
+    '/faq': 'faq.html',
+    '/about': 'about.html',
+    '/privacy': 'privacy.html',
+    '/terms': 'terms.html'
+  };
+  if (req.method === 'GET' && pageFiles[u.pathname]) {
+    fs.readFile(path.join(__dirname, pageFiles[u.pathname]), (e, buf) => {
+      if (e) { res.writeHead(404); res.end('not found'); return; }
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=600' });
+      res.end(buf);
+    });
+    return;
+  }
   const staticFiles = {
     '/robots.txt': ['robots.txt', 'text/plain; charset=utf-8'],
     '/sitemap.xml': ['sitemap.xml', 'application/xml; charset=utf-8'],
