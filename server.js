@@ -180,10 +180,14 @@ const server = http.createServer((req, res) => {
   const staticFiles = {
     '/robots.txt': ['robots.txt', 'text/plain; charset=utf-8'],
     '/sitemap.xml': ['sitemap.xml', 'application/xml; charset=utf-8'],
-    '/og.png': ['og.png', 'image/png']
+    '/og.png': [null, 'image/png']
   };
   if (staticFiles[u.pathname]) {
-    const [name, type] = staticFiles[u.pathname];
+    let [name, type] = staticFiles[u.pathname];
+    if (!name) {
+      const hit = fs.readdirSync(__dirname).filter((f) => /og\.png$/i.test(f)).sort()[0];
+      name = hit || 'og.png';
+    }
     fs.readFile(path.join(__dirname, name), (e, buf) => {
       if (e) { res.writeHead(404); res.end('not found'); return; }
       res.writeHead(200, { 'content-type': type, 'cache-control': 'public, max-age=3600' });
