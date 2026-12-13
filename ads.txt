@@ -1,0 +1,13 @@
+# ads.txt for resha-tube.onrender.com
+#
+# This file lists who is allowed to sell advertising on this site.
+# It is deliberately empty of seller records until the Google AdSense
+# publisher ID exists, because a record with a placeholder ID would be
+# worse than no record at all.
+#
+# When the AdSense publisher ID is issued (it looks like pub-1234567890123456),
+# replace everything below this line with this single line, using the real ID:
+#
+# google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
+#
+# Then commit the file. Nothing else in it needs to change.
