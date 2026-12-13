@@ -193,6 +193,15 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  if (req.method === 'GET' && /^\/[A-Za-z0-9_.-]+\.html$/.test(u.pathname) && u.pathname !== '/index.html') {
+    const name = u.pathname.slice(1);
+    fs.readFile(path.join(__dirname, name), (e, buf) => {
+      if (e) { res.writeHead(404, { 'content-type': 'text/plain' }); res.end('not found'); return; }
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=600' });
+      res.end(buf);
+    });
+    return;
+  }
   const staticFiles = {
     '/robots.txt': ['robots.txt', 'text/plain; charset=utf-8'],
     '/sitemap.xml': ['sitemap.xml', 'application/xml; charset=utf-8'],
