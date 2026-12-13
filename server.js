@@ -177,7 +177,20 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
-  if (u.pathname === '/robots.txt') { res.writeHead(200, { 'content-type': 'text/plain' }); res.end('User-agent: *\nAllow: /\n'); return; }
+  const staticFiles = {
+    '/robots.txt': ['robots.txt', 'text/plain; charset=utf-8'],
+    '/sitemap.xml': ['sitemap.xml', 'application/xml; charset=utf-8'],
+    '/og.png': ['og.png', 'image/png']
+  };
+  if (staticFiles[u.pathname]) {
+    const [name, type] = staticFiles[u.pathname];
+    fs.readFile(path.join(__dirname, name), (e, buf) => {
+      if (e) { res.writeHead(404); res.end('not found'); return; }
+      res.writeHead(200, { 'content-type': type, 'cache-control': 'public, max-age=3600' });
+      res.end(buf);
+    });
+    return;
+  }
   if (u.pathname === '/healthz') { json(res, 200, { ok: true, running }); return; }
 
   if (req.method === 'POST' && u.pathname === '/api/download') {
