@@ -183,7 +183,11 @@ const server = http.createServer((req, res) => {
     '/faq': 'faq.html',
     '/about': 'about.html',
     '/privacy': 'privacy.html',
-    '/terms': 'terms.html'
+    '/terms': 'terms.html',
+    '/why-downloads-fail': 'why-downloads-fail.html',
+    '/video-formats-mp4-webm-mkv': 'video-formats-mp4-webm-mkv.html',
+    '/resolution-bitrate-file-size': 'resolution-bitrate-file-size.html',
+    '/what-happens-when-you-paste-a-link': 'what-happens-when-you-paste-a-link.html',
   };
   if (req.method === 'GET' && pageFiles[u.pathname]) {
     fs.readFile(path.join(__dirname, pageFiles[u.pathname]), (e, buf) => {
