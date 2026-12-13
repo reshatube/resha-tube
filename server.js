@@ -51,11 +51,11 @@ function mapError(stderr, job) {
   const s = (stderr || '').toLowerCase();
   if (/max-filesize|file is larger than/.test(s)) return ['tooLarge', 'This video is larger than the ' + MAX_FILESIZE_MB + ' MB limit. Try a lower quality or a shorter video.'];
   if (/does not pass filter|file is longer than|video is longer than/.test(s)) return ['tooLong', 'This video is longer than the ' + Math.round(MAX_DURATION_SEC / 60) + ' minute limit.'];
-  if (/private video|login required|sign in to confirm|requires authentication|cookies|only works when logged-in|account credentials|members-only/.test(s)) return ['private', 'This video is private or needs a sign-in, so it cannot be downloaded here.'];
+  if (/429|too many requests|not a bot|403: forbidden|unable to download (json )?metadata|http error 403|blocked|failed to extract any player response/.test(s)) return ['blocked', 'The site is refusing requests from this server right now (bot protection). Try again in a while, or another site.'];
+  if (/private video|login required|sign in to confirm|requires authentication|use --cookies|only works when logged-in|account credentials|members-only/.test(s)) return ['private', 'This video is private or needs a sign-in, so it cannot be downloaded here.'];
   if (/age[- ]?restrict|confirm your age|inappropriate for some users|age verification/.test(s)) return ['age', 'This video is age-restricted and the site refuses the download.'];
   if (/unsupported url|no video formats found|is not a valid url|unable to extract|no suitable|there's no video|does not pass filter/.test(s)) return ['unsupported', 'That link is not supported, or it is not a video page. Try the video page URL itself.'];
   if (/http error 404|: not found/.test(s)) return ['notfound', 'That link does not exist (404). Check the address.'];
-  if (/429|too many requests|not a bot|403: forbidden|failed to extract any player response/.test(s)) return ['blocked', 'The site is refusing requests from this server right now (bot protection). Try again in a while, or another site.'];
   if (/timed out|timeout/.test(s)) return ['timeout', 'The download took longer than allowed. Try a shorter video.'];
   if (job && job.killed) return ['timeout', 'The download took longer than allowed. Try a shorter video.'];
   return ['generic', 'Something went wrong during the download. Try another link or another site.'];
@@ -182,6 +182,7 @@ const server = http.createServer((req, res) => {
     '/supported-sites': 'supported-sites.html',
     '/faq': 'faq.html',
     '/about': 'about.html',
+    '/contact': 'contact.html',
     '/privacy': 'privacy.html',
     '/terms': 'terms.html',
     '/why-downloads-fail': 'why-downloads-fail.html',
@@ -208,6 +209,7 @@ const server = http.createServer((req, res) => {
   }
   const staticFiles = {
     '/robots.txt': ['robots.txt', 'text/plain; charset=utf-8'],
+    '/ads.txt': ['ads.txt', 'text/plain; charset=utf-8'],
     '/sitemap.xml': ['sitemap.xml', 'application/xml; charset=utf-8'],
     '/og.png': [null, 'image/png']
   };
