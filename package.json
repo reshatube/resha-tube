@@ -1,0 +1,9 @@
+{
+  "name": "resha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Resha - download videos from any site",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
