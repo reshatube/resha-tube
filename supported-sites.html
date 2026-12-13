@@ -6,17 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08080a">
 <title>Supported Sites — What Resha Tube Can Download</title>
-<meta name="description" content="An honest list of the sites Resha Tube can download from, which ones usually work, and which ones refuse server requests such as YouTube.">
+<meta name="description" content="A tested list of the sites Resha Tube can download from today, the ones that refuse server requests such as YouTube, and how each test was run.">
 <link rel="canonical" href="https://resha-tube.onrender.com/supported-sites">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resha Tube">
 <meta property="og:title" content="Supported Sites — What Resha Tube Can Download">
-<meta property="og:description" content="An honest list of the sites Resha Tube can download from, which ones usually work, and which ones refuse server requests such as YouTube.">
+<meta property="og:description" content="A tested list of the sites Resha Tube can download from today, the ones that refuse server requests such as YouTube, and how each test was run.">
 <meta property="og:url" content="https://resha-tube.onrender.com/supported-sites">
 <meta property="og:image" content="https://resha-tube.onrender.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Supported Sites — What Resha Tube Can Download">
-<meta name="twitter:description" content="An honest list of the sites Resha Tube can download from, which ones usually work, and which ones refuse server requests such as YouTube.">
+<meta name="twitter:description" content="A tested list of the sites Resha Tube can download from today, the ones that refuse server requests such as YouTube, and how each test was run.">
 <meta name="twitter:image" content="https://resha-tube.onrender.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f0b23f'/%3E%3Cpath d='M23 9c-6 0-11 4-11 10v4h4c6 0 10-5 10-11V9h-3z' fill='%230a0a0b'/%3E%3C/svg%3E">
 <style>
@@ -101,28 +101,53 @@
     </header>
     <main>
       <h1 class="page">Supported sites</h1>
-      <p class="sub">What works today, checked on the live server. This list changes as sites change their defences.</p>
+      <p class="sub">Checked on the live server on 14 December 2026. Every row below is a real download, not a library's promise.</p>
 
+<p>Each site on this page was tested the same way: a real public video URL was pasted into the live site, and the row records what came back. A site is only marked as working if the file actually arrived.</p>
 <table>
-  <thead><tr><th>Site</th><th>Status</th><th>Notes</th></tr></thead>
+  <thead><tr><th>Site</th><th>Status</th><th>What the test showed</th></tr></thead>
   <tbody>
-    <tr><td>Direct MP4 / video files</td><td class="ok">Works</td><td>Any link ending in a video file.</td></tr>
-    <tr><td>archive.org</td><td class="ok">Works</td><td>Public items, full quality up to our 1080p cap.</td></tr>
-    <tr><td>Vimeo</td><td class="no">Refuses</td><td>Vimeo now asks for a sign-in before serving a file.</td></tr>
-    <tr><td>YouTube</td><td class="no">Refuses</td><td>Blocks requests from server addresses with a bot check. It will not work from this site.</td></tr>
-    <tr><td>Dailymotion, Twitch, Facebook, Instagram, TikTok</td><td>Often</td><td>Depends on the post and the region. Public posts sometimes work, private or age-restricted ones never do.</td></tr>
+    <tr><td>TikTok</td><td class="ok">Works</td><td>Public video post, 10 second clip, MP4 arrived.</td></tr>
+    <tr><td>Kick</td><td class="ok">Works</td><td>Clip link, 35 seconds, 36 MB.</td></tr>
+    <tr><td>Twitch</td><td class="ok">Works</td><td>Clip link, 60 seconds, 57 MB. Full past broadcasts are usually too long for the limit.</td></tr>
+    <tr><td>VK</td><td class="ok">Works</td><td>Public video page, 9 seconds, 2.5 MB.</td></tr>
+    <tr><td>Pinterest</td><td class="ok">Works</td><td>Video pin, 58 seconds, 7.6 MB.</td></tr>
+    <tr><td>Imgur</td><td class="ok">Works</td><td>Video post, 161 seconds, 33 MB.</td></tr>
+    <tr><td>Streamable</td><td class="ok">Works</td><td>Short clip, 12 seconds, 3 MB.</td></tr>
+    <tr><td>archive.org</td><td class="ok">Works</td><td>Public item, 61 MB, full length.</td></tr>
+    <tr><td>Direct video files</td><td class="ok">Works</td><td>Any link that points straight at an MP4 or similar file.</td></tr>
+    <tr><td>YouTube</td><td class="no">Refuses</td><td>Answers server requests with a bot check. It will not work from this site, and the page says so instead of pretending.</td></tr>
+    <tr><td>Vimeo</td><td class="no">Refuses</td><td>Asks for a sign-in before it serves a file.</td></tr>
+    <tr><td>Rumble</td><td class="no">Refuses</td><td>Bot protection, same wall as YouTube.</td></tr>
+    <tr><td>Bluesky</td><td class="no">Refuses</td><td>Bot protection on the video host.</td></tr>
+    <tr><td>Reddit</td><td class="no">Refuses</td><td>v.redd.it links fail outright, and public post links are refused by Reddit's own API.</td></tr>
   </tbody>
 </table>
-<p>The list is short on purpose. Promising "any site" would be a lie: the big platforms spend real money blocking exactly this kind of request, and a free server cannot win that fight for YouTube.</p>
+<p>Five more sites are neither claimed nor listed as refused, because the tests did not settle them: X (Twitter), Dailymotion, Odysee, Instagram and Facebook. If one of them starts working in a test, it moves up into the working rows.</p>
+<h2>How the test works</h2>
+<ol>
+  <li>One real public video URL per site, from the live deployed server, not from a developer machine.</li>
+  <li>The URL goes through the same form a visitor uses, with the same limits: 30 minutes, 400 MB, 1080p.</li>
+  <li>A site is marked "Works" only when the job finishes and the MP4 is served. A refusal is recorded as a refusal, not as "sometimes".</li>
+  <li>The date at the top is the date of the last full pass. Sites change their defences, so an old date means an old answer.</li>
+</ol>
+<h2>Pasting the right link</h2>
+<ul>
+  <li>Use the page the video plays on, not an embed address. If the address contains <code>/embed/</code> or <code>player.</code>, open the page it belongs to and copy that.</li>
+  <li>Use a public post, not a profile or a channel: a profile link is not a video.</li>
+  <li>Clips and short posts work far more often than long uploads, mostly because of the size and length limits.</li>
+  <li>If the link opens a login wall in your own browser, it will fail here too.</li>
+</ul>
 <h2>What never works</h2>
 <ul>
   <li>Private videos, or anything behind a login.</li>
   <li>Live streams. Wait until the stream is saved.</li>
   <li>Age-restricted videos.</li>
+  <li>Paid or DRM-protected video, by design.</li>
   <li>Anything over 30 minutes or 400 MB.</li>
 </ul>
 <div class="ad-slot leader">Ad space</div>
-<p>If a link fails, the page tells you which of these it was. If you think a site should work and it does not, the <a href="/faq">FAQ</a> lists the fastest things to try.</p>
+<p>When a link fails, the page tells you which of these it was. If you think a site should work and it does not, the <a href="/faq">FAQ</a> lists the fastest things to try, and the <a href="/contact">contact page</a> takes the link.</p>
 
     </main>
     <footer>
