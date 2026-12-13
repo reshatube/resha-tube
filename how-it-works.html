@@ -6,17 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08080a">
 <title>How Resha Tube Works — Paste a Link, Get an MP4</title>
-<meta name="description" content="Resha Tube turns a video page link into an MP4 file in seconds. Here is exactly what happens, what the limits are, and what to do when a site refuses.">
+<meta name="description" content="What actually happens between pasting a video link and saving the file: the probe, the stream choice, the merge, the progress bar, and what the server keeps.">
 <link rel="canonical" href="https://resha-tube.onrender.com/how-it-works">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Resha Tube">
 <meta property="og:title" content="How Resha Tube Works — Paste a Link, Get an MP4">
-<meta property="og:description" content="Resha Tube turns a video page link into an MP4 file in seconds. Here is exactly what happens, what the limits are, and what to do when a site refuses.">
+<meta property="og:description" content="What actually happens between pasting a video link and saving the file: the probe, the stream choice, the merge, the progress bar, and what the server keeps.">
 <meta property="og:url" content="https://resha-tube.onrender.com/how-it-works">
 <meta property="og:image" content="https://resha-tube.onrender.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How Resha Tube Works — Paste a Link, Get an MP4">
-<meta name="twitter:description" content="Resha Tube turns a video page link into an MP4 file in seconds. Here is exactly what happens, what the limits are, and what to do when a site refuses.">
+<meta name="twitter:description" content="What actually happens between pasting a video link and saving the file: the probe, the stream choice, the merge, the progress bar, and what the server keeps.">
 <meta name="twitter:image" content="https://resha-tube.onrender.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f0b23f'/%3E%3Cpath d='M23 9c-6 0-11 4-11 10v4h4c6 0 10-5 10-11V9h-3z' fill='%230a0a0b'/%3E%3C/svg%3E">
 <style>
@@ -93,6 +93,7 @@
       <div class="grp">Site</div>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+      <a href="/dmca">Report a video</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
     </nav>
@@ -108,13 +109,38 @@
       <p class="sub">Paste a link, wait for the file, save it. Nothing to install and no account to create.</p>
 
 <div class="ad-slot leader">Ad space</div>
-<h2>The four steps</h2>
+<p>Most downloaders describe themselves as magic. This page describes the actual steps, because knowing them explains every limit and every error message you will meet.</p>
+
+<h2>The pipeline, step by step</h2>
 <ol>
-  <li><strong>Paste the video page link</strong> into the field on the home page. It must start with http or https. A direct link to an MP4 file also works.</li>
-  <li><strong>Resha Tube reads the page</strong> with yt-dlp and picks the best MP4 version up to 1080p. Audio and video are merged with ffmpeg.</li>
-  <li><strong>Watch the progress bar.</strong> It follows the real job on the server, not a decoration. Large files take a few minutes.</li>
-  <li><strong>Press Save file.</strong> The MP4 lands in your device's downloads folder. The copy on the server is deleted 15 minutes later.</li>
+  <li><strong>Paste the link.</strong> The field takes a video page address, or a direct link to a file. The server checks the shape of the address first, so an obvious non-link is rejected before any work starts.</li>
+  <li><strong>Probe the page.</strong> The server asks the site what is on that page: is it a video, how long is it, what versions exist, is it live. This is a single request and it takes a second or two. If the page is a profile, a playlist or a 404, the job stops here with a message that says which.</li>
+  <li><strong>Choose a version.</strong> Most sites offer the same video at several resolutions, and often as separate video and audio streams. The server picks the best video up to 1080p, plus the matching audio track, preferring MP4 so the result plays everywhere.</li>
+  <li><strong>Download.</strong> Both streams are pulled to the server's temporary folder. This is the part the progress bar measures, and it is the slow part on a large file.</li>
+  <li><strong>Merge.</strong> ffmpeg joins the video and audio into one MP4 container. Nothing is re-encoded, so quality is exactly what the site served and the merge is quick.</li>
+  <li><strong>Save.</strong> Your browser downloads the finished file. The server keeps its copy for fifteen minutes, then deletes it.</li>
 </ol>
+
+<h2>A worked example</h2>
+<p>Say you paste a three minute clip from a site that serves 720p. Here is what the six steps look like from your side:</p>
+<ul>
+  <li>The probe comes back in about a second: it is a video, 3 minutes 12 seconds, and there is a 720p stream with a separate audio track.</li>
+  <li>The job checks the limits: under 30 minutes, and at 720p the file will land around 40 MB, well under 400 MB. It starts.</li>
+  <li>The bar moves as the video track arrives, then pauses briefly near the end while the audio track finishes.</li>
+  <li>The merge takes a couple of seconds. The bar jumps to the end, the file's name and size appear, and the Save file button becomes active.</li>
+  <li>You press Save file, and the MP4 lands in your downloads folder.</li>
+</ul>
+
+<h2>What the progress bar measures</h2>
+<p>The bar tracks the download from the source site, not the merge and not your own save. That has two visible consequences. It can sit at a high number while the merge happens, because the merge is a local file operation with nothing to report. And it can reach the end while your browser is still fetching the file from the server, which is why the Save file button appears at the end rather than the bar.</p>
+<p>If the bar stops moving for a long time, the source site has usually stopped sending data. The job has its own time limit, so a stalled download ends with a message rather than hanging forever.</p>
+
+<h2>Why the server merges, not your device</h2>
+<p>Joining separate video and audio streams needs a tool like ffmpeg, and asking every visitor to install that would defeat the point of a web page. Doing it on the server also means the work is the same on an old phone and a new laptop, and nothing is installed on your device that you later have to trust or remove.</p>
+<p>The cost is that the server does the heavy lifting, which is exactly why there are limits on length, size and how many jobs run at once.</p>
+
+<h2>What happens to the file afterwards</h2>
+<p>Your copy is yours, in your downloads folder. The server's copy is deleted fifteen minutes after the job finishes, and the job's entry in your Recent Downloads list goes when the server restarts. There is no library on the site, no index of links and no record of who saved what.</p>
 
 <h2>The limits, in plain numbers</h2>
 <ul>
@@ -125,7 +151,7 @@
 </ul>
 
 <h2>Why a site sometimes refuses</h2>
-<p>Many platforms try to block automated downloads from servers. When that happens you get a clear message instead of a broken file. YouTube in particular refuses requests from our server's address. That is YouTube's choice, not a bug we can switch off. <a href="/supported-sites">See the supported sites page</a> for what works today.</p>
+<p>Many platforms try to block automated downloads from servers. When that happens you get a clear message instead of a broken file. YouTube in particular refuses requests from our server's address, and so do Vimeo, Rumble, Bluesky and Reddit. That is their choice, not a bug we can switch off. <a href="/supported-sites">The supported sites page</a> lists what has been tested and what works today.</p>
 
 <h2>What we keep</h2>
 <p>A random visitor cookie so your Recent Downloads list follows your browser, and a temporary file for 15 minutes. No account, no email, no history beyond your own browser session. Read the <a href="/privacy">privacy page</a>.</p>
@@ -133,7 +159,7 @@
 
     </main>
     <footer>
-      <a href="/">Resha Tube</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      <a href="/">Resha Tube</a><a href="/how-it-works">How it works</a><a href="/supported-sites">Supported sites</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dmca">Report a video</a>
       <div style="margin-top:9px">Guides: <a href="/what-happens-when-you-paste-a-link">Pasting a link</a><a href="/video-formats-mp4-webm-mkv">Formats</a><a href="/resolution-bitrate-file-size">Quality</a><a href="/why-downloads-fail">Why downloads fail</a><a href="/drm-and-why-some-videos-cannot-be-saved">DRM</a><a href="/copyright-and-personal-copies">Copyright</a><a href="/downloading-safely">Safety</a><a href="/offline-library-that-lasts">Library</a></div>
       <div style="margin-top:10px">Resha Tube saves videos you have the right to download. Files are deleted from the server 15 minutes after the job.</div>
     </footer>
