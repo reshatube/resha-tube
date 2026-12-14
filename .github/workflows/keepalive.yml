@@ -7,6 +7,7 @@ name: keep-alive
 # Free-tier budget: this keeps one service running around 730 hours a month
 # against a 750 hour allowance. Do not add a second target.
 
+# schedule re-registered 2026-12-14 15:56Z after no cron fire in 78 minutes
 on:
   schedule:
     - cron: '*/10 * * * *'
