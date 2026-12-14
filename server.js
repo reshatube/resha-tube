@@ -4,6 +4,9 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { spawn } = require('child_process');
+const netguard = require('./netguard');
+let PROXY_PORT = 0;
+netguard.startGuardProxy((port) => { PROXY_PORT = port; console.log('netguard proxy on 127.0.0.1:' + port); });
 
 const PORT = Number(process.env.PORT || 8080);
 const TMP = path.join(os.tmpdir(), 'resha');
@@ -75,6 +78,7 @@ function startJob(job) {
   job.progress = 2;
   running++;
   const base = ['--no-playlist', '--no-warnings', '--js-runtimes', 'node'];
+  if (PROXY_PORT) base.push('--proxy', 'http://127.0.0.1:' + PROXY_PORT);
 
   let probe;
   try {
@@ -246,6 +250,12 @@ const server = http.createServer((req, res) => {
       let url = '';
       try { url = String(JSON.parse(body || '{}').url || '').trim(); } catch (e) {}
       if (!/^https?:\/\/[^\s]+\.[^\s]+/i.test(url)) return json(res, 400, { error: 'Enter a valid video link starting with http or https.' });
+      netguard.validateTarget(url).then((v) => {
+        if (!v.ok) return json(res, 400, { error: 'That address is not allowed here: this site only fetches public video pages over http or https.' });
+        acceptJob(url);
+      }).catch(() => json(res, 400, { error: 'That link could not be checked, so it was not used.' }));
+      return;
+      function acceptJob(url) {
       const now = Date.now();
       const list = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
       if (list.length >= LIMIT_PER_HOUR) return json(res, 429, { error: 'You have used the hourly limit (' + LIMIT_PER_HOUR + ' downloads). Try again later.' });
@@ -260,6 +270,7 @@ const server = http.createServer((req, res) => {
       history.set(rid, list2.slice(0, 12));
       startJob(job);
       json(res, 202, { id });
+      }
     });
     return;
   }
@@ -274,15 +285,10 @@ const server = http.createServer((req, res) => {
     const job = jobs.get(mThumb[1]);
     if (!job || !job.thumb) return json(res, 404, { error: 'no thumb' });
     if (job.thumbBuf) { res.writeHead(200, { 'content-type': job.thumbType || 'image/jpeg', 'cache-control': 'max-age=3600' }); return res.end(job.thumbBuf); }
-    fetch(job.thumb, { headers: { 'user-agent': 'Mozilla/5.0' } }).then((r) => {
-      if (!r.ok) throw new Error('thumb ' + r.status);
-      const ct = r.headers.get('content-type') || 'image/jpeg';
-      return r.arrayBuffer().then((b) => {
-        if (b.byteLength > 4 * 1024 * 1024) throw new Error('big');
-        job.thumbBuf = Buffer.from(b); job.thumbType = ct;
-        res.writeHead(200, { 'content-type': ct, 'cache-control': 'max-age=3600' });
-        res.end(job.thumbBuf);
-      });
+    netguard.safeFetchImage(job.thumb).then(({ buf, ct }) => {
+      job.thumbBuf = buf; job.thumbType = ct;
+      res.writeHead(200, { 'content-type': ct, 'cache-control': 'max-age=3600' });
+      res.end(job.thumbBuf);
     }).catch(() => { res.writeHead(302, { location: '/favicon.ico' }); res.end(); });
     return;
   }
